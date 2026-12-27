@@ -1,0 +1,13 @@
+.DS_Store
+*.app
+*.dSYM
+*.icns
+*.iconset
+*.wav
+*.m4a
+*.flac
+*.caf
+.build/
+.swiftpm/
+build/
+dist/

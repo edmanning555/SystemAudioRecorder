@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+if [ -n "${SYSTEM_AUDIO_RECORDER_APP:-}" ]; then
+    APP_BUNDLE="$SYSTEM_AUDIO_RECORDER_APP"
+elif [ -x "$HOME/Applications/SystemAudioRecorder.app/Contents/MacOS/SystemAudioRecorder" ]; then
+    APP_BUNDLE="$HOME/Applications/SystemAudioRecorder.app"
+elif [ -x "/Applications/SystemAudioRecorder.app/Contents/MacOS/SystemAudioRecorder" ]; then
+    APP_BUNDLE="/Applications/SystemAudioRecorder.app"
+else
+    echo "Error: SystemAudioRecorder.app not found in ~/Applications or /Applications." >&2
+    echo "Build it with ./build.sh or set SYSTEM_AUDIO_RECORDER_APP=/path/to/SystemAudioRecorder.app" >&2
+    exit 1
+fi
+
+exec "$APP_BUNDLE/Contents/MacOS/SystemAudioRecorder" --cli "$@"
