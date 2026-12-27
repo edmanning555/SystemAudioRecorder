@@ -112,6 +112,18 @@ All functionality lives in a compact set of zero-dependency Swift files:
 - `main.swift` — Clean GUI vs CLI entry dispatch (ignoring macOS LaunchServices flags).
 - `make_icon.swift` — Procedural CoreGraphics/AppKit generator for `AppIcon.icns`.
 
+## Related Projects
+
+Other open-source projects built on the same Core Audio Process Tap API, worth a look if this one doesn't fit your needs:
+
+- [insidegui/AudioCap](https://github.com/insidegui/AudioCap) — the well-known reference sample for recording system and per-app audio with `CATapDescription`.
+- [makeusabrew/audiotee](https://github.com/makeusabrew/audiotee) — Swift CLI that streams tapped system audio to stdout (with a Node.js wrapper).
+- [jerrykimo/system-audio-recorder](https://github.com/jerrykimo/system-audio-recorder) — minimal native recorder with a small GUI, WAV output.
+- [jftuga/mac-audio-recorder](https://github.com/jftuga/mac-audio-recorder) — Swift CLI that records system audio and microphone to separate tracks.
+- [sbetko/catap](https://github.com/sbetko/catap) and [scottjg/pysysaudio](https://github.com/scottjg/pysysaudio) — Python bindings and recorders.
+
+This project's code is original and was written against Apple's public Core Audio documentation.
+
 ## License
 
 MIT License — see [LICENSE](LICENSE) for details.
