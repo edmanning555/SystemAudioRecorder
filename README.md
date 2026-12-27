@@ -56,17 +56,25 @@ On macOS, Core Audio Process Taps require the **System Audio Recording Only** pe
 2. Scroll to **System Audio Recording Only** and enable **System Audio Recorder** (or your terminal app when running `record-audio`).
 3. If you enable **Include Microphone**, macOS will prompt for Microphone permission only when needed.
 
-### Keeping Permissions Across Rebuilds
+### Keeping Permissions Across Rebuilds (Optional)
 
-If no code-signing certificate is found in your login keychain, `build.sh` falls back to ad-hoc signing (`codesign --sign -`). Because ad-hoc signatures change on every rebuild, macOS TCC will reset the System Audio Recording permission whenever you recompile.
+**You don't need to do anything here to build and use the app.** If no code-signing certificate is found in your login keychain, `build.sh` falls back to ad-hoc signing (`codesign --sign -`) and everything works.
 
-To create a persistent local self-signed certificate once:
+The only downside is that ad-hoc signatures change on every build, so macOS will ask for the System Audio Recording permission again after each rebuild. This only matters if you rebuild often (for example, while contributing).
+
+To avoid that, you can create a local self-signed certificate once. It stays in your own keychain and is never part of the repository:
 
 ```sh
 ./build.sh --setup-cert
+security find-certificate -c "SystemAudioRecorder Local" -p ~/Library/Keychains/login.keychain-db > /tmp/sar_local.pem
+security add-trusted-cert -r trustRoot -p codeSign -k ~/Library/Keychains/login.keychain-db /tmp/sar_local.pem
+rm /tmp/sar_local.pem
+./build.sh
 ```
 
-Then open **Keychain Access → login → Certificates**, double-click **SystemAudioRecorder Local**, set **Trust → Code Signing** to **Always Trust**, and re-run `./build.sh`.
+macOS will ask for your password to trust the certificate. Alternatively, trust it manually: open **Keychain Access → login → Certificates**, double-click **SystemAudioRecorder Local**, and set **Trust → Code Signing** to **Always Trust**.
+
+If you already have an Apple Development or Developer ID certificate, `build.sh` uses it automatically. You can also choose one explicitly with `CODESIGN_IDENTITY="Your Identity" ./build.sh`.
 
 ## CLI Usage
 
